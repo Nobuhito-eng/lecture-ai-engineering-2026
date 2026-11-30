@@ -1,0 +1,73 @@
+以下は保存済みの plan から対象部分を転記した抜粋です。ARN は <ARN> に匿名化しています。
+
+### advanced1-plan.log
+  # aws_iam_role_policy.chat_lambda_gemini will be created
+  + resource "aws_iam_role_policy" "chat_lambda_gemini" {
+      + id          = (known after apply)
+      + name        = "gemini-secret-read"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = "secretsmanager:GetSecretValue"
+                      + Effect   = "Allow"
+                      + Resource = "<ARN>"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = "simplechat-chat-lambda-role"
+    }
+
+  # aws_lambda_function.chat will be updated in-place
+  ~ resource "aws_lambda_function" "chat" {
+        id                             = "simplechat-chat"
+      ~ last_modified                  = "2026-11-30T15:40:04.000+0000" -> (known after apply)
+      ~ source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM=" -> "l+aAIhHrtWMhvkiylNEUhp1xjuNWz6Zg51SUsvcYbJw="
+        tags                           = {}
+        # (30 unchanged attributes hidden)
+
+      ~ environment {
+          ~ variables = {
+              + "GEMINI_SECRET_ARN"       = "<ARN>"
+              ~ "MODEL_ID"                = "us.amazon.nova-lite-v1:0" -> "gemini-3.5-flash-lite"
+                # (1 unchanged element hidden)
+            }
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+Plan: 1 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ model_id                   = "us.amazon.nova-lite-v1:0" -> "gemini-3.5-flash-lite"
+
+### advanced1-restore-plan.log
+  # aws_iam_role_policy.chat_lambda_gemini will be destroyed
+
+  # aws_lambda_function.chat will be updated in-place
+  ~ resource "aws_lambda_function" "chat" {
+        id                             = "simplechat-chat"
+      ~ last_modified                  = "2026-11-30T16:42:02.000+0000" -> (known after apply)
+      ~ source_code_hash               = "l+aAIhHrtWMhvkiylNEUhp1xjuNWz6Zg51SUsvcYbJw=" -> "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+        tags                           = {}
+        # (30 unchanged attributes hidden)
+
+      ~ environment {
+          ~ variables = {
+              - "GEMINI_SECRET_ARN"       = "<ARN>" -> null
+              ~ "MODEL_ID"                = "gemini-3.5-flash-lite" -> "us.amazon.nova-lite-v1:0"
+                # (1 unchanged element hidden)
+            }
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ model_id                   = "gemini-3.5-flash-lite" -> "us.amazon.nova-lite-v1:0"
