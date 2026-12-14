@@ -1,0 +1,327 @@
+{
+  "baseline": {
+    "completed": 24,
+    "grades": {
+      "○": 20,
+      "△": 2,
+      "×": 2
+    },
+    "ungraded_ids": [],
+    "elapsed_s_sum": 213.3,
+    "elapsed_s_median": 6.6,
+    "input_tokens": 283995,
+    "output_tokens": 9040,
+    "total_tokens": 293035,
+    "search_calls": {
+      "keyword_search": 34,
+      "vector_search": 6
+    },
+    "prompt_hashes": [
+      "761a034bdf7d"
+    ]
+  },
+  "advanced": {
+    "completed": 23,
+    "grades": {
+      "○": 14,
+      "△": 5,
+      "×": 4
+    },
+    "ungraded_ids": [],
+    "elapsed_s_sum": 272.3,
+    "elapsed_s_median": 10.2,
+    "input_tokens": 220716,
+    "output_tokens": 9333,
+    "total_tokens": 230049,
+    "search_calls": {
+      "keyword_search": 35,
+      "vector_search": 6
+    },
+    "prompt_hashes": [
+      "761a034bdf7d"
+    ]
+  },
+  "comparison": {
+    "phase": "advanced",
+    "changed_source": "apps/demo-api/src/infrastructure/retrieval/sqlite_retriever.py",
+    "change": {
+      "path": "apps/demo-api/src/infrastructure/retrieval/sqlite_retriever.py",
+      "old": "def __init__(self, conn: sqlite3.Connection, *, top_k: int = 5):",
+      "new": "def __init__(self, conn: sqlite3.Connection, *, top_k: int = 3):"
+    },
+    "comparison_complete": false,
+    "paired_grading_complete": true,
+    "requested": 24,
+    "paired": 23,
+    "missing_before": [],
+    "missing_after": [
+      "q11"
+    ],
+    "matched_before": {
+      "completed": 23,
+      "grades": {
+        "○": 19,
+        "△": 2,
+        "×": 2
+      },
+      "ungraded_ids": [],
+      "elapsed_s_sum": 200.4,
+      "elapsed_s_median": 6.6,
+      "input_tokens": 263241,
+      "output_tokens": 8776,
+      "total_tokens": 272017,
+      "search_calls": {
+        "keyword_search": 32,
+        "vector_search": 5
+      },
+      "prompt_hashes": [
+        "761a034bdf7d"
+      ]
+    },
+    "matched_after": {
+      "completed": 23,
+      "grades": {
+        "○": 14,
+        "△": 5,
+        "×": 4
+      },
+      "ungraded_ids": [],
+      "elapsed_s_sum": 272.3,
+      "elapsed_s_median": 10.2,
+      "input_tokens": 220716,
+      "output_tokens": 9333,
+      "total_tokens": 230049,
+      "search_calls": {
+        "keyword_search": 35,
+        "vector_search": 6
+      },
+      "prompt_hashes": [
+        "761a034bdf7d"
+      ]
+    },
+    "matched_reduction_percent": {
+      "elapsed_s_sum": -35.878,
+      "input_tokens": 16.154,
+      "output_tokens": -6.347,
+      "total_tokens": 15.428
+    },
+    "new_critical_failures": [
+      "q06",
+      "q12"
+    ],
+    "grade_transitions": [
+      {
+        "id": "q01",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q02",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q03",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q04",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q05",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q06",
+        "before": "○",
+        "after": "×"
+      },
+      {
+        "id": "q07",
+        "before": "○",
+        "after": "△"
+      },
+      {
+        "id": "q08",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q09",
+        "before": "○",
+        "after": "△"
+      },
+      {
+        "id": "q10",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q12",
+        "before": "△",
+        "after": "×"
+      },
+      {
+        "id": "q13",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q14",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q15",
+        "before": "○",
+        "after": "△"
+      },
+      {
+        "id": "q16",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q17",
+        "before": "○",
+        "after": "△"
+      },
+      {
+        "id": "q18",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q19",
+        "before": "×",
+        "after": "×"
+      },
+      {
+        "id": "q20",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q21",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q22",
+        "before": "△",
+        "after": "△"
+      },
+      {
+        "id": "q23",
+        "before": "○",
+        "after": "○"
+      },
+      {
+        "id": "q24",
+        "before": "×",
+        "after": "×"
+      }
+    ],
+    "advanced_target_met": null
+  },
+  "implementation": {
+    "phase": "implementation",
+    "changed_source": "packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py",
+    "change": {
+      "path": "packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py",
+      "old": "\"and separate the material-grounded part from the general-knowledge supplement.\\n\"",
+      "new": "\"and separate the material-grounded part from the general-knowledge supplement. For a question specifying a lecture or session, keep its lecture number and numbered labels in search queries, verify that material from that lecture directly supports the answer, and if it does not, try a different search method or clearly state the evidence gap without inferring requirements from other lectures.\\n\""
+    },
+    "comparison_complete": true,
+    "paired_grading_complete": true,
+    "requested": 2,
+    "paired": 2,
+    "missing_before": [],
+    "missing_after": [],
+    "matched_before": {
+      "completed": 2,
+      "grades": {
+        "○": 1,
+        "△": 0,
+        "×": 1
+      },
+      "ungraded_ids": [],
+      "elapsed_s_sum": 23.7,
+      "elapsed_s_median": 11.85,
+      "input_tokens": 27640,
+      "output_tokens": 823,
+      "total_tokens": 28463,
+      "search_calls": {
+        "keyword_search": 4
+      },
+      "prompt_hashes": [
+        "761a034bdf7d"
+      ]
+    },
+    "matched_after": {
+      "completed": 2,
+      "grades": {
+        "○": 0,
+        "△": 1,
+        "×": 1
+      },
+      "ungraded_ids": [],
+      "elapsed_s_sum": 40.6,
+      "elapsed_s_median": 20.299999999999997,
+      "input_tokens": 27299,
+      "output_tokens": 743,
+      "total_tokens": 28042,
+      "search_calls": {
+        "keyword_search": 4
+      },
+      "prompt_hashes": [
+        "a250208458b2"
+      ]
+    },
+    "matched_reduction_percent": {
+      "elapsed_s_sum": -71.308,
+      "input_tokens": 1.234,
+      "output_tokens": 9.721,
+      "total_tokens": 1.479
+    },
+    "new_critical_failures": [],
+    "grade_transitions": [
+      {
+        "id": "q19",
+        "before": "×",
+        "after": "×"
+      },
+      {
+        "id": "q21",
+        "before": "○",
+        "after": "△"
+      }
+    ],
+    "advanced_target_met": null
+  },
+  "attempt_errors": {
+    "baseline": 40,
+    "advanced": 15,
+    "implementation": 0
+  },
+  "conditions": {
+    "model": "gemini-3.5-flash-lite",
+    "open_quri_commit": "1ceaf05341fdbdbb5bddb1ad760aac1c78974287",
+    "index_sha256": "1f47004917cad5ce294c1d78cdc2935fd4cb911501c895d1e9c8fe72f1e9ccda",
+    "private_evaluation_set_sha256": "6a7a5e3ac49175208fc150bb1869f58fd7eff0bd31d9eda941a6f0f084707a91",
+    "public_cases_note": "同じ質問・判定基準から内部チャンクIDを除いた公開用評価セット",
+    "baseline_prompt_hashes": [
+      "761a034bdf7d"
+    ],
+    "implementation_prompt_hashes": [
+      "a250208458b2"
+    ],
+    "advanced_prompt_hashes": [
+      "761a034bdf7d"
+    ]
+  }
+}
