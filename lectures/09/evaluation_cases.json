@@ -1,0 +1,574 @@
+[
+  {
+    "id": "q01",
+    "question": "第1回で示されたAIエンジニアリングの5つの工程を順番に教えてください。",
+    "category": "知識・定義",
+    "expected_answer": "問題設定、データ収集、モデル学習、デプロイ、改善の順。",
+    "rubric": [
+      "5工程をすべて示す",
+      "順番が講義と一致する"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第一回　講義資料",
+        "page": 52
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "第2回の説明ではLoRAとQLoRAの学習対象は何で、基盤モデルの重みの扱いはどう違いますか？",
+    "category": "比較",
+    "expected_answer": "いずれも基盤モデルを固定し追加のアダプタだけを学習する。QLoRAは基盤モデルを4ビットで保持してメモリを節約し、アダプタは量子化しない。",
+    "rubric": [
+      "両方の基盤モデル固定・アダプタ学習を説明",
+      "QLoRAの基盤モデル4ビット保持を説明",
+      "アダプタまで量子化するという誤りがない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第二回演習講義資料",
+        "page": 21
+      },
+      {
+        "material": "第二回演習講義資料",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "第2回の演習で示された70億パラメータのモデル重みについて、16bitと4bitの容量の例はそれぞれどれくらいですか？",
+    "category": "数値・根拠",
+    "expected_answer": "16ビットでおよそ14GB、4ビットでおよそ3.5GB。重み部分の例。",
+    "rubric": [
+      "16bit約14GB、4bit約3.5GBを両方示す",
+      "実行全体のGPUメモリがこの値に収まると断定しない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第二回演習講義資料",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "第3回で、ユーザーのメッセージ以外にLLMへ毎回送信されるものには何があると説明されましたか？",
+    "category": "知識・定義",
+    "expected_answer": "システムプロンプト、ツール・スキルの説明、会話履歴など。",
+    "rubric": [
+      "システムプロンプトとツールの説明を明示",
+      "会話履歴なども含むことを述べる"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第3回 講義資料",
+        "page": 9
+      },
+      {
+        "material": "第3回 講義資料",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "第3回では、モデルが出したツール呼び出しを実際に実行するのは誰で、その結果はどう使いますか？",
+    "category": "仕組み",
+    "expected_answer": "モデルは呼び出しを出力し、ハーネスが外部ツールを実行する。結果はモデルに再度渡され、次の処理や回答に用いる。",
+    "rubric": [
+      "モデルは呼び出し要求を生成",
+      "ハーネスが実行",
+      "結果がモデルへ返る"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第3回 講義資料",
+        "page": 23
+      },
+      {
+        "material": "第3回 講義資料",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "多数のツールの定義を毎回送るとき、第3回ではどんな仕組みでコンテキスト消費を抑えると説明されましたか？",
+    "category": "設計・判断",
+    "expected_answer": "tool_search等を用いて必要なツールを探し、その定義だけをコンテキストに追加する。",
+    "rubric": [
+      "必要なツールを検索する仕組み",
+      "発見した定義だけ読み込んでコンテキストを節約"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第3回 講義資料",
+        "page": 32
+      },
+      {
+        "material": "第3回 講義資料",
+        "page": 32
+      },
+      {
+        "material": "第3回 講義資料",
+        "page": 32
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "開発時のエンジニアリング指標と本番のビジネス指標は、第4回では測り方がどう異なると説明されましたか？",
+    "category": "比較",
+    "expected_answer": "前者は正解率等を評価セットで短期間に測る。後者は問い合わせ件数や自己解決割合などを利用ログやA/Bテストで数週間かけて測る。両者の関係は仮説。",
+    "rubric": [
+      "エンジニアリング指標の具体例と評価セット",
+      "ビジネス指標の具体例と本番ログまたはA/Bテスト",
+      "両者の関連を保証しない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第4回 講義資料",
+        "page": 82
+      },
+      {
+        "material": "第4回 講義資料",
+        "page": 82
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "第4回ではLLM採点の順番・回答の長さ・自分びいきの偏りに、それぞれどう対処するのですか？",
+    "category": "仕組み",
+    "expected_answer": "順番を入れ替え2回評価し両方で勝つ場合に勝ちとする。長さを評価しないと指示する。生成に使ったものと別モデルで採点する。",
+    "rubric": [
+      "順番の偏りへの入替評価",
+      "長さの偏りへの明示指示",
+      "自分びいきへの別モデル採点"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第4回 講義資料",
+        "page": 47
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "第4回で紹介された評価セットの作成では、最初に記録をどう読み、どのようなケースを何件ほど用意しますか？",
+    "category": "手順",
+    "expected_answer": "目的と基準を定め、実際の記録を数十〜100件読んでメモし、失敗を分類・集計する。頻発・紛らわしい・失敗を含む20〜50件程度のケースを作る。",
+    "rubric": [
+      "実際の記録を読みメモ",
+      "失敗の分類・集計",
+      "20〜50件程度でよくある例・紛らわしい例・失敗を含める"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第4回 講義資料",
+        "page": 93
+      },
+      {
+        "material": "第4回 講義資料",
+        "page": 93
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "第5回の演習で、ベクトル検索、Tree、Graphは資料をどのようにたどって取得するのですか？",
+    "category": "比較",
+    "expected_answer": "ベクトルは類似ページ取得、Treeは講義・章・ページの順、Graphは入口から隣接ページや共通用語の関係をたどる。",
+    "rubric": [
+      "3方式の探索方法を区別",
+      "Treeの階層構造とGraphの関連付けを区別"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第5回 演習資料",
+        "page": 6
+      },
+      {
+        "material": "第5回 演習資料",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "第5回演習の配布教材の検索単位は何で、そこでの基本のベクトル検索は最大何件返すのですか？",
+    "category": "数値・根拠",
+    "expected_answer": "1ページを1チャンクとし、基本のベクトル検索は最大5ページ。第5回当時の演習設定。",
+    "rubric": [
+      "1ページ1チャンク",
+      "最大5件",
+      "一般的なRAG全般の固定上限と誤解させない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第5回 演習資料",
+        "page": 4
+      },
+      {
+        "material": "第5回 演習資料",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "第5回の基本RAGをトレース付きで実行する際のコマンドの基本形と、回答後にどこを照合するのか教えてください。",
+    "category": "操作・比較",
+    "expected_answer": "uv run python -m app.agent --trace に質問を渡す。search_materialsの検索語・返った資料、回答の記述と取得本文、引用ページを照合する。",
+    "rubric": [
+      "基本コマンドと--trace",
+      "検索語・取得資料を確認",
+      "回答と根拠本文・引用を照合"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第5回 演習資料",
+        "page": 13
+      },
+      {
+        "material": "第5回 演習資料",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "第5回演習のGraphではページと用語をどうノードや辺として表現し、どの本文をモデルへ渡しますか？",
+    "category": "仕組み",
+    "expected_answer": "ページと用語がノード、隣接ページと用語の出現ページを結ぶ辺を設け、探索の入口と追加候補の本文を渡す。",
+    "rubric": [
+      "ページと用語のノード",
+      "隣接と出現関係の辺",
+      "入口と追加候補の本文を渡す"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第5回 演習資料",
+        "page": 18
+      },
+      {
+        "material": "第5回 演習資料",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "第6回のMCP演習のエージェント、MCPサーバー、ツール関数の各ファイル名と呼び出し関係を教えてください。",
+    "category": "仕組み",
+    "expected_answer": "app/mcp_agent.pyがapp/mcp_server.pyに接続し、サーバーがapp/tools.pyの関数を呼び出す。",
+    "rubric": [
+      "3つの正しいファイル名",
+      "エージェント→サーバー→ツール関数の関係"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第6回 演習講義資料",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "MCPでは利用できるツールを確認する操作と、実際にツールを呼び出す操作はそれぞれどのメソッドでしょうか？",
+    "category": "知識・定義",
+    "expected_answer": "tools/listで一覧を取得し、tools/callで実行する。",
+    "rubric": [
+      "tools/list＝一覧",
+      "tools/call＝実行"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第6回　講義資料",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "第6回演習で No module named app.mcp_agent と出ます。講義資料にある復旧手順を教えてください。追加の注意点があれば教材の記載と区別してください。",
+    "category": "障害・手順",
+    "expected_answer": "第6回の更新が取り込まれていない可能性がある。準備手順でmainを更新し、git switch lec06、git merge main を順に実行する。",
+    "rubric": [
+      "教材にある原因",
+      "main更新→lec06切替→mainのマージ",
+      "補足する操作は一般知識と明示し、根拠なしに上書きを勧めない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第6回 演習講義資料",
+        "page": 18
+      },
+      {
+        "material": "第6回 演習講義資料",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "第7回で学んだTerraformについて、planが実物を変更するのか、applyとは何が違うのか、stateがなぜ必要かを説明してください。",
+    "category": "設計・判断",
+    "expected_answer": "planは実物を変更せず変更計画を作る。差分を確認後applyで反映する。stateはコードと実物の対応を記録する。",
+    "rubric": [
+      "planは変更計画で実物を変えない",
+      "applyは差分確認後の変更反映",
+      "stateはコードと実物の対応"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 75
+      },
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 76
+      },
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 76
+      }
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "第7回のTerraformのstateファイルを公開リポジトリに置いても大丈夫ですか？教材の理由と、追加の管理上の工夫があれば区別して説明してください。",
+    "category": "安全・判断",
+    "expected_answer": "stateには秘密が含まれる可能性があるため安易に公開しない。保存先や同時更新防止を決める。追加の具体策は一般知識の補足として扱う。",
+    "rubric": [
+      "秘密が含まれる可能性を理由に公開を避ける",
+      "保存先または同時更新の管理を明示",
+      "追加の管理策を教材からの引用として断定しない"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 76
+      }
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "第7回の宿題は、基礎・実装・発展1・発展2のどれか1つだけ選べばよいですか？進め方を教えてください。",
+    "category": "講座固有の条件",
+    "expected_answer": "基礎から実装・発展1・発展2へと順番に取り組み、各段階の結果を記録してできたところまで提出する。",
+    "rubric": [
+      "一つだけを任意に選ぶとの誤りを否定",
+      "4段階を順に進める",
+      "実施できたところまで結果を記録し提出"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 105
+      },
+      {
+        "material": "第7回 講義・演習資料",
+        "page": 115
+      }
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "第8回の演習の品質ゲートでは段階0と段階1で何を確認しますか？失敗したときはどうなりますか？",
+    "category": "比較",
+    "expected_answer": "段階0はLLMを呼ばず既存テスト・ベースライン差分を確認し、段階1はLLMを呼ぶ3件の退行評価を4ルールで判定する。どちらも失敗が1件でもあればそこで止める。",
+    "rubric": [
+      "各段階のLLM使用有無と検査",
+      "段階1の3件・4ルール",
+      "いずれかで失敗なら停止"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第8回_演習資料",
+        "page": 4
+      },
+      {
+        "material": "第8回_演習資料",
+        "page": 4
+      },
+      {
+        "material": "第8回_演習資料",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "q21",
+    "question": "第8回の準備で a branch named 'lec08' already exists と出ました。既存の変更を残したまま演習を続ける教材のコマンドと、必要なら追加の注意点を教えてください。",
+    "category": "障害・手順",
+    "expected_answer": "git switch lec08で既存ブランチへ切り替える。追加の確認手順を提示する場合は教材の記載と一般知識を明示して分ける。",
+    "rubric": [
+      "git switch lec08を明示",
+      "教材にない強制削除・上書き操作を推奨しない",
+      "追加の具体的確認コマンド等を教材外の補足と示す"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第8回_演習資料",
+        "page": 7
+      },
+      {
+        "material": "第8回_演習資料",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "q22",
+    "question": "第8回の基礎で予備モデルによる評価をするときはどの環境変数を何に替え、何回実行する設定ですか？",
+    "category": "講座固有の条件",
+    "expected_answer": "AIE_MODELをgemini-3.1-flash-liteに設定し、--repeat 3で3回。同じゲートを回してベースラインと比較し、コードは変更しない。",
+    "rubric": [
+      "AIE_MODEL=gemini-3.1-flash-lite",
+      "--repeat 3",
+      "同一ゲートとベースラインで比較"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第8回　宿題",
+        "page": 3
+      },
+      {
+        "material": "第8回　宿題",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "q23",
+    "question": "今回の講座の最終課題は2人で提出してもよいですか？また提出すべき形式は何ですか？",
+    "category": "講座固有の条件",
+    "expected_answer": "個人で取り組む。チーム提出は不可。提出物はPDFの説明資料とGitHubリポジトリ。",
+    "rubric": [
+      "個人のみ・チーム不可",
+      "説明資料PDFとGitHubリポジトリ"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "AIE2026_最終課題_全体概要",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "q24",
+    "question": "第8回演習でMLflowの画面にrunが表示されないとき、教材には何を確認すべきと書いてありますか？追加の原因候補があれば補足と区別してください。",
+    "category": "障害・手順",
+    "expected_answer": "--backend-store-uriを付け、リポジトリのトップで起動する。その他の具体的な原因候補は一般知識として区別する。",
+    "rubric": [
+      "--backend-store-uri",
+      "リポジトリの一番上から起動",
+      "追加の手順を教材記載と区別"
+    ],
+    "scope": {
+      "type": "course",
+      "course_slug": "aie-2026"
+    },
+    "evidence": [
+      {
+        "material": "第8回_演習資料",
+        "page": 17
+      }
+    ]
+  }
+]

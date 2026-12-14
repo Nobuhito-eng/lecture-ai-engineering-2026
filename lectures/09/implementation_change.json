@@ -1,0 +1,5 @@
+{
+  "path": "packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py",
+  "old": "\"and separate the material-grounded part from the general-knowledge supplement.\\n\"",
+  "new": "\"and separate the material-grounded part from the general-knowledge supplement. For a question specifying a lecture or session, keep its lecture number and numbered labels in search queries, verify that material from that lecture directly supports the answer, and if it does not, try a different search method or clearly state the evidence gap without inferring requirements from other lectures.\\n\""
+}
